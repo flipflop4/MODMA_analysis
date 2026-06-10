@@ -1,0 +1,40 @@
+{
+  "n_total": 52,
+  "n_mdd": 23,
+  "n_hc": 29,
+  "full_model_honest": {
+    "n_features": 55,
+    "accuracy_mean": 0.730909090909091,
+    "accuracy_std": 0.14369388951621265,
+    "auc": 0.8193403298350824,
+    "sensitivity": 0.5217391304347826,
+    "specificity": 0.896551724137931
+  },
+  "full_model_leaky": {
+    "n_features": 55,
+    "accuracy_mean": 0.730909090909091,
+    "accuracy_std": 0.14369388951621265,
+    "auc": 0.7848575712143928,
+    "sensitivity": 0.5652173913043478,
+    "specificity": 0.8620689655172413
+  },
+  "leakage_delta_auc": -0.0345,
+  "demographics_only": {
+    "n_features": 3,
+    "accuracy_mean": 0.6163636363636363,
+    "accuracy_std": 0.16306972599839029,
+    "auc": 0.7421289355322339,
+    "sensitivity": 0.7391304347826086,
+    "specificity": 0.5172413793103449
+  },
+  "phq9_baseline_cutoff10": {
+    "accuracy": 0.9807692307692307,
+    "sensitivity": 0.9565217391304348,
+    "specificity": 1.0
+  },
+  "phq9_regression": {
+    "mse": 59.11659807692308,
+    "mae": 6.398653846153845,
+    "r2": 0.16204252816321818
+  }
+}

@@ -1,0 +1,44 @@
+# Virtual environment
+.venv/
+venv/
+env/
+report/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Original coursework files — kept locally for 36-month retention
+legacy/
+
+# Raw audio dataset (request from original authors — see data/README.md)
+854301_Audio_Lanzhou_2015/
+854301_Audio_Lanzhou_2015.zip
+854301_Audio_Lanzhou_2015.zip:Zone.Identifier
+854301_Audio_Lanzhou_2015_Combined/
+
+# Subject-level data — NOT ours to redistribute. Includes per-participant
+# clinical scores and verbatim Whisper transcriptions of patient speech.
+# Obtain from MODMA directly (see data/README.md); never commit these.
+data/subjects_info.csv
+results/all_acoustic_features.csv
+results/all_acoustic_features_with_intelligibility.csv
+results/speech_intelligibility.csv
+
+# Whisper model cache
+.whisper_cache/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

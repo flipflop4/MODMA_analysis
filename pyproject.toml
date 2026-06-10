@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modma-speech-depression"
+version = "1.0.0"
+description = "Reproducible re-analysis of speech as a depression biomarker (MODMA Lanzhou 2015 cohort)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "alexjfawzi" }]
+keywords = ["speech", "depression", "biomarker", "librosa", "whisper", "scikit-learn"]
+
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "statsmodels>=0.14",
+    "joblib>=1.3",
+    "librosa>=0.10",
+    "pydub>=0.25",
+    "python-Levenshtein>=0.25",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+# Whisper drags in torch; only the intelligibility-scoring step needs it, so it
+# is kept out of the core install. Use `pip install -e .[whisper]` for that step.
+whisper = ["openai-whisper>=20240930"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+notebook = ["jupyter>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # line length handled by formatter; long table/docstring lines tolerated
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks legitimately import inside later cells as the narrative unfolds.
+"notebooks/*.ipynb" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
